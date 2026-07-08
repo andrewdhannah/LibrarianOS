@@ -1,0 +1,42 @@
+flowchart TB
+    subgraph Decision["Decision Layer"]
+        Owner["Human Owner"]
+    end
+    
+    subgraph Verification["Verification Layer"]
+        VE["Verification Engine"]
+        VR["Verification Receipts"]
+    end
+    
+    subgraph Execution["Execution Layer"]
+        Agent["AI Agent"]
+        WR["WorkResult Intake"]
+    end
+    
+    subgraph Dispatch["Dispatch Layer"]
+        DP["Dispatcher"]
+        DR["Dispatch Receipts"]
+    end
+    
+    subgraph Authorization["Authorization Layer"]
+        WP["Work Packet"]
+        AE["Authority Envelope"]
+    end
+    
+    subgraph Custody["Context Custody"]
+        CE["Custody Events"]
+        PR["Provenance Records"]
+    end
+    
+    subgraph Protocol["Protocol Layer"]
+        GP["Governance Profiles"]
+        LC["Lifecycle Cursor"]
+        SP["Startup Protocol"]
+    end
+    
+    Protocol --> Custody
+    Custody --> Authorization
+    Authorization --> Dispatch
+    Dispatch --> Execution
+    Execution --> Verification
+    Verification --> Decision

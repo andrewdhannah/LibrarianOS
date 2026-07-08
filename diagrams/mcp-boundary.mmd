@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph External["External World"]
+        User["Human User"]
+        GH["GitHub"]
+        CI["CI/CD Pipeline"]
+    end
+    
+    subgraph MCP["MCP Boundary"]
+        direction TB
+        MCPT["MCP Tools"]
+        MCPC["MCP Client"]
+        MCPS["MCP Server"]
+    end
+    
+    subgraph Librarian["LibrarianOS Runtime"]
+        direction TB
+        SP["Startup Protocol"]
+        GP["Governance Profiles"]
+        LC["Lifecycle Cursor"]
+        Custody["Context Custody"]
+        Authz["Authority Enforcer"]
+        VE["Verification Engine"]
+        Receipts["Receipt Store"]
+    end
+    
+    subgraph AgentSpace["Agent Space"]
+        Agent["AI Agent"]
+        Worker["Worker Node"]
+    end
+    
+    User -->|"start <project>"| MCPC
+    MCPC -->|"MCP Request"| MCPT
+    MCPT -->|"Governed Call"| Librarian
+    
+    Librarian -->|"Dispatch"| MCPC
+    MCPC -->|"To Worker"| Agent
+    Agent -->|"Tool Calls"| MCPS
+    MCPS -->|"Custody Events"| Custody
+    
+    Agent -->|"WorkResult"| VE
+    VE -->|"Receipt"| Authz
+    Authz -->|"Decision"| User
+    
+    Librarian -->|"Sync"| GH
+    Librarian -->|"Trigger"| CI

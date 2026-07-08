@@ -1,0 +1,33 @@
+flowchart TD
+    A["Work Packet Execution"] --> B{"Agent Error?"}
+    B -->|Yes| C{"Is Error Recoverable?"}
+    C -->|Yes: Retry ≤ N| D["Retry Execution"]
+    D --> B
+    C -->|No: Exceeded Retries| E["Mark Failed"]
+    E --> F["Notify Owner"]
+    F --> G["Owner Decision: Re-dispatch or Abandon"]
+    
+    B -->|No| H{"Verification Passes?"}
+    H -->|Yes| I["Proceed to Decision"]
+    
+    H -->|No: Fail| J{"Can Agent Revise?"}
+    J -->|Yes| K["Return to Agent for Revision"]
+    K --> A
+    
+    J -->|No| L["Mark Verification Failed"]
+    L --> M["Owner Reviews Failure"]
+    M --> N{"Owner Action"}
+    N -->|Override| I
+    N -->|Escalate| O["Manual Review"]
+    N -->|Abandon| P["Work Order Abandoned"]
+    
+    H -->|No: Partial Pass| Q{"Drift Detected?"}
+    Q -->|Yes| R["Flag for Owner Review"]
+    R --> M
+    Q -->|No| S["Accept with Notes"]
+    S --> I
+    
+    style E fill:#DC2626,color:#fff
+    style P fill:#DC2626,color:#fff
+    style I fill:#059669,color:#fff
+    style O fill:#D97706,color:#fff

@@ -1,0 +1,42 @@
+sequenceDiagram
+    participant Owner as Project Owner
+    participant AgentA as Worker Agent A
+    participant Lib as LibrarianOS
+    participant AgentB as Worker Agent B
+    participant V as Verifier
+
+    Note over Owner,V: Multi-Agent Handoff with Context Custody
+    
+    Owner->>Lib: Draft Work Packet (Phase 1)
+    Lib->>Owner: Packet Ready for Authorization
+    Owner->>Lib: Authorize Packet
+    Lib->>AgentA: Dispatch (Scope: Research)
+
+    activate AgentA
+    AgentA->>Lib: Read Context
+    AgentA->>AgentA: Execute Research
+    AgentA->>Lib: Submit WorkResult
+    deactivate AgentA
+
+    Lib->>V: Verify Research Results
+    V-->>Lib: Verification Receipt (PASS)
+    Lib->>Owner: Decision Required (Phase 1 Complete)
+
+    Owner->>Lib: Approve & Authorize Phase 2
+    Note over Lib: Context Custody: Transfer from AgentA to AgentB
+    
+    Lib->>AgentB: Dispatch (Scope: Implementation)
+    Note over AgentB: Agent B receives Agent A's verified context
+    
+    activate AgentB
+    AgentB->>Lib: Read Research Output
+    AgentB->>AgentB: Execute Implementation
+    AgentB->>Lib: Submit WorkResult
+    deactivate AgentB
+
+    Lib->>V: Verify Implementation
+    V-->>Lib: Verification Receipt
+    Lib->>Owner: Decision Required
+
+    Owner->>Lib: Approve & Seal
+    Note over Lib: Full Provenance Chain Complete

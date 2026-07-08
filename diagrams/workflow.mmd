@@ -1,0 +1,21 @@
+flowchart TD
+    A["Intent / Request"] --> B["Context Custody"]
+    B --> C["Work Packet Draft"]
+    C --> D["Owner Authorization"]
+    D --> E["Dispatch to Worker"]
+    E --> F["Agent Execution"]
+    F --> G{"Self-Review"}
+    G -->|Pass| H["WorkResult Intake"]
+    G -->|Fail| F
+    H --> I["Verification Engine"]
+    I --> J{"12 Checks"}
+    J -->|All Pass| K["Verification Receipt"]
+    J -->|Fail| L["Return for Revision"]
+    L --> F
+    K --> M["Owner Decision"]
+    M -->|Approve| N["Closure / Seal"]
+    M -->|Reject| O["Rejected"]
+    M -->|Revise| P["Request Revision"]
+    P --> F
+    M -->|Defer| Q["Deferred"]
+    N --> R["Evidence Archive"]

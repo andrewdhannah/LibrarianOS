@@ -1,0 +1,38 @@
+sequenceDiagram
+    participant Owner as Human Owner
+    participant Agent as AI Agent
+    participant Lib as LibrarianOS Runtime
+    participant Registry as Node Registry
+    
+    activate Owner
+    Owner->>Lib: Authorize Work Packet
+    Lib->>Agent: Dispatch Packet
+    deactivate Owner
+    
+    activate Agent
+    Agent->>Lib: Read Document
+    Lib->>Registry: Check Node Identity
+    Registry-->>Lib: Node Valid
+    Lib-->>Agent: Document Content
+    Note over Lib: Custody Event: read
+    
+    Agent->>Lib: Claim Document for Edit
+    Lib->>Registry: Check Authority Envelope
+    Registry-->>Lib: Write Allowed
+    Lib-->>Agent: Custody Granted
+    Note over Lib: Custody Event: claim
+    
+    Agent->>Agent: Modify Document
+    Agent->>Lib: Submit WorkResult
+    deactivate Agent
+    
+    activate Lib
+    Note over Lib: Custody Event: release
+    Lib->>Lib: Run Verification (12 checks)
+    Lib-->>Owner: Verification Receipt
+    deactivate Lib
+    
+    activate Owner
+    Owner->>Lib: Approve Decision
+    deactivate Owner
+    Note over Lib: Custody Event: validate

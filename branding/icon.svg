@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B2A4A"/>
+      <stop offset="100%" style="stop-color:#2C3E6B"/>
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0D9488"/>
+      <stop offset="100%" style="stop-color:#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stacked record layers -->
+  <rect x="6" y="22" width="52" height="36" rx="5" fill="url(#iconGrad)" opacity="0.5"/>
+  <rect x="4" y="18" width="52" height="36" rx="5" fill="url(#iconGrad)" opacity="0.7"/>
+  <rect x="2" y="14" width="52" height="36" rx="5" fill="url(#iconGrad)"/>
+  
+  <!-- Checkmark -->
+  <polyline points="20,33 27,40 40,25" fill="none" stroke="url(#checkGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph Phase1["Phase 1: Startup"]
+        A["Verify Workspace"]
+        B["Select Project"]
+        C["Load Governance"]
+        D["Health Check"]
+    end
+    
+    subgraph Phase2["Phase 2: Authorize"]
+        E["Draft Work Packet"]
+        F["Owner Authorizes"]
+    end
+    
+    subgraph Phase3["Phase 3: Execute"]
+        G["Dispatch to Agent"]
+        H["Bounded Execution"]
+        I["Submit Result"]
+    end
+    
+    subgraph Phase4["Phase 4: Verify"]
+        J["Run Checks"]
+        K["Produce Receipt"]
+    end
+    
+    subgraph Phase5["Phase 5: Decide"]
+        L["Owner Reviews"]
+        M{"Decision"}
+        N["Approve → Close"]
+        O["Reject / Revise → Loop"]
+    end
+    
+    A --> B --> C --> D
+    D --> E --> F
+    F --> G --> H --> I
+    I --> J --> K
+    K --> L --> M
+    M -->|Approve| N
+    M -->|Revise| G
+    M -->|Reject| O
+    
+    style N fill:#059669,color:#fff
+    style O fill:#DC2626,color:#fff
